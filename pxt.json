@@ -1,6 +1,6 @@
 {
     "name": "robot-code-lessons",
-    "version": "0.0.23",
+    "version": "0.0.24",
     "description": "ロボットを うごかす ひらがなの ブロック",
     "license": "MIT",
     "dependencies": {
@@ -17,6 +17,9 @@
         "mura_4/bridge.md",
         "mura_4/dock.md",
         "mura_4/dock2.md",
+        "mura_5/bridge.md",
+        "mura_5/dock.md",
+        "mura_5/dock2.md",
         "v0_0_20/t11.md",
         "v0_0_20/t12.md",
         "v0_0_20/t21.md",
