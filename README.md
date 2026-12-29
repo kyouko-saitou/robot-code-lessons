@@ -6,6 +6,6 @@ Minecraft Education の MakeCode で、ロボット（エージェント）を �
 Hiragana blocks and short step-by-step tutorials for the Minecraft Education Agent.
 
 - `main.ts` ブロックの定義
-- `t11.md` など 手順（章と番号）
+- `v…/t11.md` など 手順（章と番号）
 
 MIT License. Not an official Minecraft product.
