@@ -2,20 +2,21 @@
 """ふたつの むら の 手順（標準ブロックだけ）を mura_<番号>/ に 書き出す。python3 make_mura.py 2 0.0.21"""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); REPO = open(H + "/repo.txt").read().strip(); N, VER = sys.argv[1:3]
-PUT, GO, TURN = "agent.place(DOWN)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
+PUT, FRONT, GO, TURN = "agent.place(DOWN)", "agent.place(FORWARD)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
 def rep(n, *c): return f"for (let index = 0; index < {n}; index++) {{\n" + "".join(f"    {x}\n" for x in c) + "}"
 RUN = "みぎしたの みどりの **▶** を おそう。"
 # 名前: (題, はじめの コード, つかえる ブロック, [(文, ヒント)])。1手順に やることは 1つ
 T = {
  "bridge": ("はしを なおそう", [], [rep(4), PUT, GO], [
-   ("おなじ ことを なんども するよ。``||loops:くりかえし||`` を、``||loops:最初だけ||`` の なかに いれよう。", [rep(4)]),
-   ("いたを おく ブロック ``||agent:下 へ 置かせる||`` を、``||loops:くりかえし||`` の なかに いれよう。", [rep(4, PUT)]),
-   ("すすむ ブロック ``||agent:前 に 1 ブロック移動させる||`` を、その したに つなげよう。", [rep(4, PUT, GO)]),
-   ("くりかえす かずを かえよう。はしの あなは なんマス？ しろい まるの すうじを おして かえよう。", None),
+   ("おなじ ことを なんども するよ。``||loops:くりかえし||`` を、``||loops:最初だけ||``（さいしょだけ）の なかに いれよう。", [rep(4)]),
+   ("いたを おこう。``||agent:置かせる||``（おかせる）を、``||loops:くりかえし||`` の なかに いれよう。", [rep(4, FRONT)]),
+   ("あなは ロボットの した。``||agent:置かせる||`` の **前**（まえ）を おして、**下**（した）に かえよう。", [rep(4, PUT)]),
+   ("1マス すすもう。``||agent:移動させる||``（いどう させる）を、``||agent:置かせる||`` の したに つなげよう。", [rep(4, PUT, GO)]),
+   ("なんかい くりかえす？ はしの あなを かぞえて、しろい まるの **4** を かえよう。", None),
    (RUN, None)]),
  "dock": ("ふねつきばを つくろう", [rep(1, PUT, GO), rep(1, PUT, GO)], [TURN], [
    ("**うえ**の くりかえしの かずを かえよう。まがる てまえまで、くいは なん本？", None),
-   ("``||agent:向きを 左 に変える||`` を、2つの くりかえしの **あいだ**に いれよう。", [rep(1, PUT, GO), TURN, rep(1, PUT, GO)]),
+   ("まがろう。``||agent:向きを 左 に変える||``（むきを ひだりに かえる）を、2つの くりかえしの **あいだ**に いれよう。", [rep(1, PUT, GO), TURN, rep(1, PUT, GO)]),
    ("**した**の くりかえしの かずを かえよう。まがる ところから さきの くいは なん本？", None),
    (RUN, None)]),
 }
