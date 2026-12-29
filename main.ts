@@ -24,7 +24,7 @@ namespace robo {
         return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called + "," + asked + "," + prog
     }
 
-    // 出発の場所へ。章は z = 0, 80, 160 に ならんでいて、出発は x = 6・東むき
+    // 出発の場所へ。章は z = 0, 80, 160, 240, 320 に ならんでいて、出発は x = 6・東むき
     function home() {
         const z = Math.max(0, Math.round(player.position().getValue(Axis.Z) / 80)) * 80
         agent.teleportToPlayer()
@@ -77,7 +77,7 @@ namespace robo {
             if (dead) return
             agent.move(SixDirection.Forward, 1)
             const under = agent.inspect(AgentInspection.Block, SixDirection.Down)
-            if (under == 10 || under == 11) {       // ようがん（ながれる・とまっている）
+            if (under >= 8 && under <= 11) {       // みず・ようがん（ながれる・とまっている）
                 dead = true
                 agent.move(SixDirection.Down, 1)
             }
@@ -106,7 +106,7 @@ namespace robo {
     }
 
     /**
-     * ロボットが まえの 岩を ほる
+     * ロボットが まえの いわを ほる
      */
     //% blockId=robo_dig block="まえを ほる"
     //% weight=50
@@ -115,6 +115,7 @@ namespace robo {
         if (dead) return
         agent.destroy(SixDirection.Forward)
         signal("dig", place())
+        loops.pause(300)        // ほれた ようすを 見せてから つぎへ
     }
 
     /**
