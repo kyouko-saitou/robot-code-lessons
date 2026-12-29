@@ -10,12 +10,13 @@ namespace robo {
     }
 
     let dead = false        // ようがんに おちたか
+    let asked = 0           // コードに 書かれた マスの 合計（ようがんに おちても 数える）
     let called = 0          // 「ロボットを よぶ」を つかったか
 
     // ロボットの いる場所（ワールドの しくみからは エージェントが 見えないので、こちらから 知らせる）
     function place(): string {
         const p = agent.getPosition()
-        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called
+        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called + "," + asked
     }
 
     // 出発の場所へ。章は z = 0, 80, 160 に ならんでいて、出発は x = 6・東むき
@@ -32,6 +33,7 @@ namespace robo {
     //% weight=100
     export function go(handler: () => void) {
         called = 0
+        asked = 0
         dead = false
         signal("run", "0")
         home()
@@ -62,6 +64,7 @@ namespace robo {
     //% n.min=1 n.max=10 n.defl=1
     //% weight=80
     export function walk(n: number) {
+        asked += n
         for (let i = 0; i < n; i++) {
             if (dead) return
             agent.move(SixDirection.Forward, 1)
