@@ -9,6 +9,7 @@ namespace robo {
         player.execute("scriptevent techne:" + id + " " + message)
     }
 
+    let dead = false        // ようがんに おちたか
     let called = 0          // 「ロボットを よぶ」を つかったか
 
     // ロボットの いる場所（ワールドの しくみからは エージェントが 見えないので、こちらから 知らせる）
@@ -31,6 +32,7 @@ namespace robo {
     //% weight=100
     export function go(handler: () => void) {
         called = 0
+        dead = false
         signal("run", "0")
         home()
         loops.pause(1200)
@@ -45,6 +47,7 @@ namespace robo {
     //% blockId=robo_call block="ロボットを よぶ"
     //% weight=90
     export function call() {
+        if (dead) return
         agent.teleportToPlayer()
         agent.move(SixDirection.Forward, 2)     // かさなると 見えないので、すこし まえの よこへ
         agent.move(SixDirection.Right, 1)
@@ -59,7 +62,16 @@ namespace robo {
     //% n.min=1 n.max=10 n.defl=1
     //% weight=80
     export function walk(n: number) {
-        for (let i = 0; i < n; i++) agent.move(SixDirection.Forward, 1)
+        for (let i = 0; i < n; i++) {
+            if (dead) return
+            agent.move(SixDirection.Forward, 1)
+            const under = agent.inspect(AgentInspection.Block, SixDirection.Down)
+            if (under == 10 || under == 11) {       // ようがん（ながれる・とまっている）
+                dead = true
+                agent.move(SixDirection.Down, 1)
+            }
+            signal("step", place())
+        }
     }
 
     /**
@@ -68,7 +80,7 @@ namespace robo {
     //% blockId=robo_right block="みぎを むく"
     //% weight=70
     export function right() {
-        agent.turn(TurnDirection.Right)
+        if (!dead) agent.turn(TurnDirection.Right)
     }
 
     /**
@@ -77,6 +89,6 @@ namespace robo {
     //% blockId=robo_left block="ひだりを むく"
     //% weight=60
     export function left() {
-        agent.turn(TurnDirection.Left)
+        if (!dead) agent.turn(TurnDirection.Left)
     }
 }
