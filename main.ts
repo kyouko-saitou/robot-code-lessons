@@ -11,12 +11,17 @@ namespace robo {
 
     let dead = false        // ようがんに おちたか
     let asked = 0           // コードに 書かれた マスの 合計（ようがんに おちても 数える）
+    let prog = ""           // コードの 形（w4.r.w3 など）。もういちど ひらく時に おなじ ブロックを 入れておくため
+    let quiet = false       // くりかえしの 2かいめからは 形に 書かない
+    function note(s: string) {
+        if (!quiet) prog += s + "."
+    }
     let called = 0          // 「ロボットを よぶ」を つかったか
 
     // ロボットの いる場所（ワールドの しくみからは エージェントが 見えないので、こちらから 知らせる）
     function place(): string {
         const p = agent.getPosition()
-        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called + "," + asked
+        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called + "," + asked + "," + prog
     }
 
     // 出発の場所へ。章は z = 0, 80, 160 に ならんでいて、出発は x = 6・東むき
@@ -34,6 +39,8 @@ namespace robo {
     export function go(handler: () => void) {
         called = 0
         asked = 0
+        prog = ""
+        quiet = false
         dead = false
         signal("run", "0")
         home()
@@ -65,6 +72,7 @@ namespace robo {
     //% weight=80
     export function walk(n: number) {
         asked += n
+        note("w" + n)
         for (let i = 0; i < n; i++) {
             if (dead) return
             agent.move(SixDirection.Forward, 1)
@@ -83,6 +91,7 @@ namespace robo {
     //% blockId=robo_right block="みぎを むく"
     //% weight=70
     export function right() {
+        note("r")
         if (!dead) agent.turn(TurnDirection.Right)
     }
 
@@ -92,6 +101,38 @@ namespace robo {
     //% blockId=robo_left block="ひだりを むく"
     //% weight=60
     export function left() {
+        note("l")
         if (!dead) agent.turn(TurnDirection.Left)
+    }
+
+    /**
+     * ロボットが まえの 岩を ほる
+     */
+    //% blockId=robo_dig block="まえを ほる"
+    //% weight=50
+    export function dig() {
+        note("d")
+        if (dead) return
+        agent.destroy(SixDirection.Forward)
+        signal("dig", place())
+    }
+
+    /**
+     * なかの ブロックを なんども くりかえす
+     * @param n なんかい くりかえすか
+     */
+    //% blockId=robo_times block="%n かい くりかえす"
+    //% n.min=1 n.max=10 n.defl=2
+    //% handlerStatement=true
+    //% weight=40
+    export function times(n: number, handler: () => void) {
+        note("x" + n)
+        const q = quiet
+        for (let i = 0; i < n; i++) {
+            if (i > 0) quiet = true
+            handler()
+        }
+        quiet = q
+        note("e")
     }
 }
