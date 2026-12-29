@@ -1,0 +1,14 @@
+{
+ "agent.move|block": "エージェントを %direction|に %blocks| ブロック うごかす",
+ "agent.place|block": "エージェントに %direction| へ おかせる",
+ "agent.turn|block": "エージェントの むきを %direction| に かえる",
+ "agent.till|block": "エージェントに %direction| を たがやさせる",
+ "SixDirection.Forward|block": "まえ",
+ "SixDirection.Back|block": "うしろ",
+ "SixDirection.Left|block": "ひだり",
+ "SixDirection.Right|block": "みぎ",
+ "SixDirection.Up|block": "うえ",
+ "SixDirection.Down|block": "した",
+ "TurnDirection.Left|block": "ひだり",
+ "TurnDirection.Right|block": "みぎ"
+}

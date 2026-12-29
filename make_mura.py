@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""ふたつの むら の 手順（標準ブロックだけ）を mura_<番号>/ に 書き出す。python3 make_mura.py 2 0.0.21"""
+"""ふたつの むら の 手順（標準ブロックだけ）を mura_<番号>/（漢字）と mura_<番号>h/（ひらがな）に 書き出す。python3 make_mura.py 6 0.0.25 0.0.26
+ひらがなの版（2つめ）は _locales/ja/ の 文字で 標準ブロックの 表示だけを かえる。中身は おなじ 標準ブロック"""
 import os, sys
-H = os.path.dirname(os.path.abspath(__file__)); REPO = open(H + "/repo.txt").read().strip(); N, VER = sys.argv[1:3]
+H = os.path.dirname(os.path.abspath(__file__)); REPO = open(H + "/repo.txt").read().strip(); N, VER, KANA_VER = sys.argv[1:4]
 PUT, FRONT, GO, TURN = "agent.place(DOWN)", "agent.place(FORWARD)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
 def rep(n, *c): return f"for (let index = 0; index < {n}; index++) {{\n" + "".join(f"    {x}\n" for x in c) + "}"
 RUN = "みぎしたの みどりの **▶** を おそう。"
@@ -25,13 +26,19 @@ T = {
    ("くりかえす かずを かえよう。あたらしい くいは なん本？", None),
    (RUN, None)]),
 }
-os.makedirs(f"{H}/mura_{N}", exist_ok=True)
-for k, (title, start, use, steps) in T.items():
-    o = f"# {title}\n\n### @explicitHints true\n### @flyoutOnly true\n### @hideDone true\n\n"
-    for i, (t, hint) in enumerate(steps):
-        o += f"## てじゅん {i + 1}\n\n**てじゅん {i + 1}**　{t}\n\n"
-        if i + 1 < len(steps): o += f"できたら、みぎの **＞** を おして、**てじゅん {i + 2}** へ すすもう。\n\n"
-        if hint: o += "#### ~ tutorialhint\n\n```blocks\n" + "\n".join(hint) + "\n```\n\n"
-    o += "```ghost\n" + "\n".join(use) + "\n```\n\n```template\n" + ("\n".join(start) or "//") + "\n```\n\n"
-    o += f"```package\nrobot-code-lessons=github:{REPO}#v{VER}\n```\n"
-    open(f"{H}/mura_{N}/{k}.md", "w", encoding="utf-8").write(o)
+KANA = [("``||agent:置かせる||``（おかせる）", "``||agent:おかせる||``"), ("``||agent:置かせる||``", "``||agent:おかせる||``"), ("**前**（まえ）", "**まえ**"), ("**下**（した）", "**した**"),
+        ("``||agent:移動させる||``（いどう させる）", "``||agent:うごかす||``"), ("``||agent:向きを 左 に変える||``（むきを ひだりに かえる）", "``||agent:むきを ひだり に かえる||``")]
+def kana(t):
+    for a, b in KANA: t = t.replace(a, b)
+    return t
+for D, V, F in ((f"mura_{N}", VER, lambda t: t), (f"mura_{N}h", KANA_VER, kana)):
+  os.makedirs(f"{H}/{D}", exist_ok=True)
+  for k, (title, start, use, steps) in T.items():
+      o = f"# {title}\n\n### @explicitHints true\n### @flyoutOnly true\n### @hideDone true\n\n"
+      for i, (t, hint) in enumerate(steps):
+          o += f"## てじゅん {i + 1}\n\n**てじゅん {i + 1}**　{F(t)}\n\n"
+          if i + 1 < len(steps): o += f"できたら、みぎの **＞** を おして、**てじゅん {i + 2}** へ すすもう。\n\n"
+          if hint: o += "#### ~ tutorialhint\n\n```blocks\n" + "\n".join(hint) + "\n```\n\n"
+      o += "```ghost\n" + "\n".join(use) + "\n```\n\n```template\n" + ("\n".join(start) or "//") + "\n```\n\n"
+      o += f"```package\nrobot-code-lessons=github:{REPO}#v{V}\n```\n"
+      open(f"{H}/{D}/{k}.md", "w", encoding="utf-8").write(o)
