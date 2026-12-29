@@ -1,6 +1,6 @@
 {
     "name": "robot-code-lessons",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "description": "ロボットを うごかす ひらがなの ブロック",
     "license": "MIT",
     "dependencies": {
@@ -9,14 +9,14 @@
     "files": [
         "main.ts",
         "README.md",
-        "v0_0_7/t11.md",
-        "v0_0_7/t12.md",
-        "v0_0_7/t21.md",
-        "v0_0_7/t22.md",
-        "v0_0_7/t23.md",
-        "v0_0_7/t31.md",
-        "v0_0_7/t32.md",
-        "v0_0_7/t33.md"
+        "v0_0_8/t11.md",
+        "v0_0_8/t12.md",
+        "v0_0_8/t21.md",
+        "v0_0_8/t22.md",
+        "v0_0_8/t23.md",
+        "v0_0_8/t31.md",
+        "v0_0_8/t32.md",
+        "v0_0_8/t33.md"
     ],
     "testFiles": [],
     "supportedTargets": [
