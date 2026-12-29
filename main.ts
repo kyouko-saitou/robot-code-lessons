@@ -9,10 +9,12 @@ namespace robo {
         player.execute("scriptevent techne:" + id + " " + message)
     }
 
+    let called = 0          // 「ロボットを よぶ」を つかったか
+
     // ロボットの いる場所（ワールドの しくみからは エージェントが 見えないので、こちらから 知らせる）
     function place(): string {
         const p = agent.getPosition()
-        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z)
+        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z) + "," + called
     }
 
     // 出発の場所へ。章は z = 0, 80, 160 に ならんでいて、出発は x = 6・東むき
@@ -28,11 +30,12 @@ namespace robo {
     //% blockId=robo_go block="▶ を おしたら"
     //% weight=100
     export function go(handler: () => void) {
+        called = 0
         signal("run", "0")
         home()
-        loops.pause(1000)
+        loops.pause(1200)
         handler()
-        loops.pause(300)
+        loops.pause(1000)
         signal("end", place())
     }
 
@@ -43,6 +46,9 @@ namespace robo {
     //% weight=90
     export function call() {
         agent.teleportToPlayer()
+        agent.move(SixDirection.Forward, 2)     // かさなると 見えないので、すこし まえの よこへ
+        agent.move(SixDirection.Right, 1)
+        called = 1
     }
 
     /**
