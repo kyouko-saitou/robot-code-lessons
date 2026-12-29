@@ -136,4 +136,22 @@ namespace robo {
         quiet = q
         note("e")
     }
+
+    /**
+     * 1マス すすむたびに、したに いたを おく
+     * @param n なんマス すすむか
+     */
+    //% blockId=robo_lay block="いたを おいて %n マス すすむ"
+    //% n.min=1 n.max=10 n.defl=1
+    //% weight=45
+    export function lay(n: number) {
+        asked += n
+        note("b" + n)
+        for (let i = 0; i < n; i++) {
+            if (dead) return
+            agent.move(SixDirection.Forward, 1)
+            signal("put", place())              // いたは ワールドの しくみが おく（もちものが なくても おける）
+            loops.pause(250)
+        }
+    }
 }
