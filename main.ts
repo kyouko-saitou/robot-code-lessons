@@ -5,8 +5,21 @@
 //% weight=100
 namespace robo {
     // ワールドへの合図。ワールドの外（ふつうの画面）では 何もおきない
-    function signal(id: string) {
-        player.execute("scriptevent techne:" + id + " 0")
+    function signal(id: string, message: string) {
+        player.execute("scriptevent techne:" + id + " " + message)
+    }
+
+    // ロボットの いる場所（ワールドの しくみからは エージェントが 見えないので、こちらから 知らせる）
+    function place(): string {
+        const p = agent.getPosition()
+        return p.getValue(Axis.X) + "," + p.getValue(Axis.Y) + "," + p.getValue(Axis.Z)
+    }
+
+    // 出発の場所へ。章は z = 0, 80, 160 に ならんでいて、出発は x = 6・東むき
+    function home() {
+        const z = Math.max(0, Math.round(player.position().getValue(Axis.Z) / 80)) * 80
+        agent.teleportToPlayer()
+        agent.teleport(world(6, 0, z), CompassDirection.East)
     }
 
     /**
@@ -16,11 +29,12 @@ namespace robo {
     //% blockHidden=true
     //% weight=100
     export function go(handler: () => void) {
-        signal("run")
-        loops.pause(800)
+        signal("run", "0")
+        home()
+        loops.pause(1000)
         handler()
-        loops.pause(400)
-        signal("end")
+        loops.pause(300)
+        signal("end", place())
     }
 
     /**
