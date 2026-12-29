@@ -13,6 +13,7 @@ namespace robo {
      * ▶ を おすと、なかの ブロックが うえから じゅんばんに うごくよ
      */
     //% blockId=robo_go block="▶ を おしたら"
+    //% blockHidden=true
     //% weight=100
     export function go(handler: () => void) {
         signal("run")
