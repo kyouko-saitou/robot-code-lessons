@@ -1,6 +1,6 @@
 {
     "name": "robot-code-lessons",
-    "version": "0.0.64",
+    "version": "0.0.65",
     "description": "ロボットを うごかす ひらがなの ブロック",
     "license": "MIT",
     "dependencies": {
@@ -231,7 +231,11 @@
         "rescue_1h/ana.md",
         "rescue_1h/hoshi.md",
         "rescue_1h/mago.md",
-        "rescue_1h/naosu.md"
+        "rescue_1h/naosu.md",
+        "ongaku_1/gakki.md",
+        "ongaku_1/kyoku.md",
+        "ongaku_1/narabu.md",
+        "ongaku_1/taiko.md"
     ],
     "testFiles": [],
     "supportedTargets": [
