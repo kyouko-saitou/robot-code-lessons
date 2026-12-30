@@ -1,5 +1,5 @@
 // ふたつの むら 用。子どもは マイクラの 標準ブロックだけを つかう。ここは ブロックに 出ない したじたく:
-// ▶ を おすと、子どもの コードの まえに ① スタートへ もどす ② いたを もたせる。うしろで 見ていて、うごきが とまったら ワールドに しらせる。
+// ▶ を おすと、子どもの コードの まえに ① スタートへ もどす ② つかう 物（いた・さく・レール）を もたせる。うしろで 見ていて、うごきが とまったら ワールドに しらせる。
 // この版（v0.0.21〜）は 読みこむだけで 動くので、ロボットこうぼう・ちかきちの 手順は v0.0.20 を 読む（make.py の PIN）
 namespace mura {
     function where(): string {
@@ -11,11 +11,13 @@ namespace mura {
         return blocks.testForBlock(GOLD_BLOCK, world(6, -20, z)) ? 9 : 6
     }
     function ready() {
-        const z = Math.max(0, Math.round(player.position().getValue(Axis.Z) / 80)) * 80
+        // 場面 0 はし・1 ふねつきば・2 はたけ・3 さく・4 レール。さくと レールは 地めんの 上に おくので、1だん 高く うかぶ
+        const n = Math.min(4, Math.max(0, Math.round(player.position().getValue(Axis.Z) / 80)))
+        const z = n * 80
         player.execute("scriptevent techne:run 0")
         agent.teleportToPlayer()
-        agent.teleport(world(startX(z), 0, z), CompassDirection.East)
-        agent.setItem(PLANKS_OAK, 64, 1)
+        agent.teleport(world(startX(z), n < 3 ? 0 : 1, z), CompassDirection.East)
+        agent.setItem(n == 3 ? OAK_FENCE : n == 4 ? RAIL : PLANKS_OAK, 64, 1)
         agent.setSlot(1)
         loops.pause(1000)
         loops.runInBackground(() => {
