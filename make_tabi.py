@@ -3,6 +3,7 @@
 ひらがなの版（2つめ）は _locales/ja/ の 文字で 標準ブロックの 表示だけを かえる。中身は おなじ 標準ブロック"""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); REPO = open(H + "/repo.txt").read().strip(); N, VER, KANA_VER = sys.argv[1:4]
+UP = "agent.move(UP, 1)"
 TILL, TILL_F = "agent.till(DOWN)", "agent.till(FORWARD)"
 PUT, FRONT, GO, TURN = "agent.place(DOWN)", "agent.place(FORWARD)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
 def rep(n, *c): return f"for (let index = 0; index < {n}; index++) {{\n" + "".join(f"    {x}\n" for x in c) + "}"
@@ -23,8 +24,15 @@ T = {
    ("``||agent:移動させる||`` の **1** を かえよう。ロボットから **きいろい あな**まで、なんマス すすむ？", None),
    ("くりかえす かずを かえよう。きいろい あなは いくつ？", None),
    (RUN, None)]),
+ "pyra": ("はしらを つもう", [rep(1, GO)], [PUT], [
+   ZOOM,
+   ("上に うごかそう。``||agent:移動させる||`` の **前**（まえ）を おして、**上**（うえ）に かえよう。", [rep(1, UP)]),
+   ("石を おこう。``||agent:置かせる||``（おかせる）を、``||agent:移動させる||`` の **した**に つなげよう。", [rep(1, UP, FRONT)]),
+   ("石は ロボットの した。``||agent:置かせる||`` の **前**（まえ）を おして、**下**（した）に かえよう。", [rep(1, UP, PUT)]),
+   ("くりかえす かずを かえよう。**きいろい しるし**は いくつ？", None),
+   (RUN, None)]),
 }
-KANA = [("``||agent:置かせる||``（おかせる）", "``||agent:おかせる||``"), ("``||agent:置かせる||``", "``||agent:おかせる||``"), ("**前**（まえ）", "**まえ**"), ("**下**（した）", "**した**"),
+KANA = [("``||agent:置かせる||``（おかせる）", "``||agent:おかせる||``"), ("``||agent:置かせる||``", "``||agent:おかせる||``"), ("**前**（まえ）", "**まえ**"), ("**下**（した）", "**した**"), ("**上**（うえ）", "**うえ**"),
         ("``||agent:移動させる||``（いどう させる）", "``||agent:うごかす||``"), ("``||agent:移動させる||``", "``||agent:うごかす||``"),
         ("``||agent:耕させる||``（たがやさせる）", "``||agent:たがやさせる||``"), ("``||agent:耕させる||``", "``||agent:たがやさせる||``"), ("``||agent:向きを 左 に変える||``（むきを ひだりに かえる）", "``||agent:むきを ひだり に かえる||``")]
 def kana(t):
