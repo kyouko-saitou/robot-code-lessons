@@ -10,5 +10,9 @@
  "SixDirection.Up|block": "うえ",
  "SixDirection.Down|block": "した",
  "TurnDirection.Left|block": "ひだり",
- "TurnDirection.Right|block": "みぎ"
+ "TurnDirection.Right|block": "みぎ",
+ "agent.destroy|block": "エージェントに %direction| を こわさせる",
+ "agent.detect|block": "エージェントの $direction|に $kind|が ある",
+ "AgentDetection.Block|block": "ブロック",
+ "AgentDetection.Redstone|block": "レッドストーン"
 }
