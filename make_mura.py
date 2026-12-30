@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); REPO = open(H + "/repo.txt").rea
 TILL, TILL_F = "agent.till(DOWN)", "agent.till(FORWARD)"
 PUT, FRONT, GO, TURN = "agent.place(DOWN)", "agent.place(FORWARD)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
 def rep(n, *c): return f"for (let index = 0; index < {n}; index++) {{\n" + "".join(f"    {x}\n" for x in c) + "}"
-def rep2(n, m): return f"for (let index = 0; index < {n}; index++) {{\n    for (let index2 = 0; index2 < {m}; index2++) {{\n        {PUT}\n        {GO}\n    }}\n    {TURN}\n}}"
+def rep2(n, m): return f"for (let index = 0; index < {n}; index++) {{\n    for (let index2 = 0; index2 < {m}; index2++) {{\n        {GO}\n        {PUT}\n    }}\n    {TURN}\n}}"
 RUN = "みぎしたの みどりの **▶** を おそう。"
 # はじめの 大きさは MakeCode が きめていて かえられない。場面ごとに 画面を 読みなおす（12/30 入れかえだけだと 止まった）ので、毎回 1かい 小さくする
 ZOOM = ("コードを 見やすく しよう。すぐ したに ある **－** を、1かい おそう。", None)
@@ -36,10 +36,10 @@ T = {
    ("土は ロボットの した。``||agent:耕させる||`` の **前**（まえ）を おして、**下**（した）に かえよう。", [rep(1, TILL, GO)]),
    ("くりかえす かずを かえよう。土は なんマス？", None),
    (RUN, None)]),
- "fence": ("きいろに いたを おこう", [rep(1, PUT, GO)], [TURN], [
+ "fence": ("きいろに いたを おこう", [rep(1, GO, PUT)], [TURN], [
    ZOOM,
-   ("くりかえす かずを かえよう。きいろは なんマス？", None),
-   ("さいごに まがろう。``||agent:向きを 左 に変える||``（むきを ひだりに かえる）を、``||loops:くりかえし||`` の **した**に つなげよう。", [rep(1, PUT, GO), TURN]),
+   ("くりかえす かずを かえよう。**きいろ**は なんマス？ ロボットの まえから かぞえてね。", None),
+   ("さいごに まがろう。``||agent:向きを 左 に変える||``（むきを ひだりに かえる）を、``||loops:くりかえし||`` の **した**に つなげよう。", [rep(1, GO, PUT), TURN]),
    (RUN, None)]),
  # さっき つくった コードを、そとがわの くりかえしで つつんだ 形から はじめる。かえるのは そとがわの かずだけ
  "fence2": ("4つの 色を かこもう", [rep2(1, 5)], [TURN], [
