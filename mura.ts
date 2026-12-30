@@ -16,10 +16,10 @@ namespace mura {
         const z = n * 80
         player.execute("scriptevent techne:run 0")
         agent.teleportToPlayer()
-        // 「じかんの たび」は 地下 (8, -20) に ダイヤの ブロックが ある。もたせる物は (7, -20) と 同じ。どの場面も 地めんの 高さ
+        // 「じかんの たび」は 地下 (8, -20) に ダイヤの ブロックが ある。もたせる物は (7, -20) と 同じ。場面4（ふんすい）だけ 1だん 高く うかぶ
         const tabi = blocks.testForBlock(DIAMOND_BLOCK, world(8, -20, z))
-        agent.teleport(world(startX(z), tabi || n < 2 ? 0 : 1, z), CompassDirection.East)
-        agent.setItem(tabi ? (blocks.testForBlock(BONE_BLOCK, world(7, -20, z)) ? BONE_BLOCK : blocks.testForBlock(RED_SANDSTONE, world(7, -20, z)) ? RED_SANDSTONE : PLANKS_OAK) : n == 4 ? RAIL : PLANKS_OAK, 64, 1)
+        agent.teleport(world(startX(z), (tabi ? n != 3 : n < 2) ? 0 : 1, z), CompassDirection.East)
+        agent.setItem(tabi ? (blocks.testForBlock(BONE_BLOCK, world(7, -20, z)) ? BONE_BLOCK : blocks.testForBlock(RED_SANDSTONE, world(7, -20, z)) ? RED_SANDSTONE : blocks.testForBlock(BLOCK_OF_QUARTZ, world(7, -20, z)) ? BLOCK_OF_QUARTZ : blocks.testForBlock(IRON_BLOCK, world(7, -20, z)) ? IRON_BLOCK : PLANKS_OAK) : n == 4 ? RAIL : PLANKS_OAK, 64, 1)
         agent.setSlot(1)
         loops.pause(1000)
         loops.runInBackground(() => {

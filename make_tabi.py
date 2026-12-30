@@ -8,6 +8,7 @@ TILL, TILL_F = "agent.till(DOWN)", "agent.till(FORWARD)"
 PUT, FRONT, GO, TURN = "agent.place(DOWN)", "agent.place(FORWARD)", "agent.move(FORWARD, 1)", "agent.turn(LEFT_TURN)"
 def rep(n, *c): return f"for (let index = 0; index < {n}; index++) {{\n" + "".join(f"    {x}\n" for x in c) + "}"
 def rep2(n, m): return f"for (let index = 0; index < {n}; index++) {{\n    for (let index2 = 0; index2 < {m}; index2++) {{\n        {PUT}\n        {GO}\n    }}\n    {TURN}\n}}"
+def nest(n, m, inner, after=()): return f"for (let index = 0; index < {n}; index++) {{\n    for (let index2 = 0; index2 < {m}; index2++) {{\n" + "".join(f"        {x}\n" for x in inner) + "    }\n" + "".join(f"    {x}\n" for x in after) + "}"
 RUN = "みぎしたの みどりの **▶** を おそう。"
 # はじめの 大きさは MakeCode が きめていて かえられない。場面ごとに 画面を 読みなおす（12/30 入れかえだけだと 止まった）ので、毎回 1かい 小さくする
 ZOOM = ("コードを 見やすく しよう。すぐ したに ある **－** を、1かい おそう。", None)
@@ -30,6 +31,20 @@ T = {
    ("石を おこう。``||agent:置かせる||``（おかせる）を、``||agent:移動させる||`` の **した**に つなげよう。", [rep(1, UP, FRONT)]),
    ("石は ロボットの した。``||agent:置かせる||`` の **前**（まえ）を おして、**下**（した）に かえよう。", [rep(1, UP, PUT)]),
    ("くりかえす かずを かえよう。**きいろい しるし**は いくつ？", None),
+   (RUN, None)]),
+ "plaza": ("しかくく ならべよう", [nest(1, 1, [GO, PUT])], [TURN], [
+   ZOOM,
+   ("**うちがわ**の くりかえしの かずを かえよう。**きいろい ゆか**は なんマス？", None),
+   ("かどで まがろう。``||agent:向きを 左 に変える||``（むきを ひだりに かえる）を、**うちがわ**の ``||loops:くりかえし||`` の **した**に つなげよう。", [nest(1, 4, [GO, PUT], [TURN])]),
+   ("**そとがわ**の くりかえしの かずを かえよう。ゆかの **いろ**は ぜんぶで いくつ？", None),
+   (RUN, None)]),
+ "rocket": ("かいだんを つくろう", [nest(1, 1, [GO, PUT])], [GO, TURN], [
+   ZOOM,
+   ("1だんずつ 高く しよう。もう1つ ``||agent:移動させる||`` を、``||agent:移動させる||`` と ``||agent:置かせる||`` の **あいだ**に いれよう。", [nest(1, 1, [GO, GO, PUT])]),
+   ("いま いれた ``||agent:移動させる||`` の **前**（まえ）を、**上**（うえ）に かえよう。", [nest(1, 1, [GO, UP, PUT])]),
+   ("**うちがわ**の くりかえしの かずを かえよう。**きいろい ゆか**は なんマス？", None),
+   ("かどで まがろう。``||agent:向きを 左 に変える||``（むきを ひだりに かえる）を、**うちがわ**の ``||loops:くりかえし||`` の **した**に つなげよう。", [nest(1, 5, [GO, UP, PUT], [TURN])]),
+   ("**そとがわ**の くりかえしの かずを かえよう。ゆかの **いろ**は ぜんぶで いくつ？", None),
    (RUN, None)]),
 }
 KANA = [("``||agent:置かせる||``（おかせる）", "``||agent:おかせる||``"), ("``||agent:置かせる||``", "``||agent:おかせる||``"), ("**前**（まえ）", "**まえ**"), ("**下**（した）", "**した**"), ("**上**（うえ）", "**うえ**"),
