@@ -25,5 +25,5 @@ butai.kagi(ButaiKagiAtama.Kishi, ButaiKagiKarada.Kishi, ButaiKagiAshi.Kishi)
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.83
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.85
 ```

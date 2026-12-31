@@ -6,7 +6,7 @@
 
 ## てじゅん 1
 
-**てじゅん 1**　とびらの **きいろの カギ** の すうじを みよう。ひだりから **あたま・からだ・あし** の ばんごうだよ。コードの まどは、みぎうえの **×** で とじられるよ。キーボードの **C** で また ひらこう。
+**てじゅん 1**　とびらの **きいろの カギ** の すうじを みよう。**うえから** あたま・からだ・あし の ばんごうだよ。コードの まどは、みぎうえの **×** で とじられるよ。キーボードの **C** で また ひらこう。
 
 かくにんしたら、みぎの **＞** を おして、**てじゅん 2** へ すすもう。
 
@@ -31,5 +31,5 @@ butai.kagi(ButaiKagiAtama.Kauboi, ButaiKagiKarada.Kauboi, ButaiKagiAshi.Barerina
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.83
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.85
 ```
