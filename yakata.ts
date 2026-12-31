@@ -69,6 +69,24 @@ enum YakataOkyaku {
     //% block="クリーパー"
     Kuripa = 2
 }
+enum YakataHikari {
+    //% block="みずいろ"
+    Mizuiro = 0,
+    //% block="ピンク"
+    Pink = 1,
+    //% block="みどり"
+    Midori = 2,
+    //% block="きいろ"
+    Kiiro = 3
+}
+enum YakataObi {
+    //% block="みどり"
+    Midori = 0,
+    //% block="きいろ"
+    Kiiro = 1,
+    //% block="あか"
+    Aka = 2
+}
 //% block="やしき" weight=200 color=#6a3fb5 icon="\uf015"
 namespace yakata {
     function send(b: number) {
@@ -284,5 +302,92 @@ namespace yakata {
     //% n.min=1 n.max=4 n.defl=1
     export function torokko(o: YakataOkyaku, n: number): void {
         for (let i = 0; i < n; i++) send(YON[o as number])
+    }
+    /**
+     * しつじが まえへ あるく
+     */
+    //% blockId=yakata_aruku block="しつじが まえへ %n ぽ あるく"
+    //% n.min=1 n.max=5 n.defl=1
+    export function aruku(n: number): void {
+        for (let i = 0; i < n; i++) send(Block.OrangeConcrete)
+    }
+    /**
+     * しつじが ダイヤの ブロックへ テレポートする
+     */
+    //% blockId=yakata_terepo block="しつじが ダイヤの ブロックへ テレポート"
+    export function terepo(): void {
+        send(Block.MagentaConcrete)
+    }
+    /**
+     * しつじが レバーを おろす
+     */
+    //% blockId=yakata_orosu block="しつじが レバーを おろす"
+    export function orosu(): void {
+        send(Block.LightBlueConcrete)
+    }
+    /**
+     * しつじを めいろで うごかす
+     */
+    //% blockId=yakata_shitsuji block="しつじが %d へ %n マス"
+    //% n.min=1 n.max=6 n.defl=1
+    export function shitsuji(d: YakataMuki, n: number): void {
+        for (let i = 0; i < n; i++) send(YON[muki4(d)])
+    }
+    /**
+     * ひかりを つける
+     */
+    //% blockId=yakata_hikari block="%iro の ひかりを つける"
+    export function hikari(iro: YakataHikari): void {
+        send([Block.LightBlueConcrete, Block.PinkConcrete, Block.LimeConcrete, Block.YellowConcrete][iro as number])
+    }
+    /**
+     * したから つみあげて、いちばん したへ もどる
+     */
+    //% blockId=yakata_tsumu block="ブロックを %n だん つむ"
+    //% n.min=1 n.max=3 n.defl=1
+    export function tsumu(n: number): void {
+        for (let i = 0; i < n; i++) {
+            if (i > 0) send(Block.OrangeConcrete)
+            send(Block.LimeConcrete)
+        }
+        for (let i = 1; i < n; i++) send(Block.MagentaConcrete)
+    }
+    /**
+     * すすんでから ブロックを おく
+     */
+    //% blockId=yakata_susundeoku block="%d へ %a マス %e へ %b マス すすんで おく"
+    //% inlineInputMode=inline
+    //% a.min=0 a.max=4 a.defl=1
+    //% b.min=0 b.max=3 b.defl=1
+    export function susundeoku(d: YakataMuki, a: number, e: YakataMuki, b: number): void {
+        for (let i = 0; i < a; i++) send(YON[muki4(d)])
+        for (let i = 0; i < b; i++) send(YON[muki4(e)])
+        send(Block.LimeConcrete)
+    }
+    /**
+     * かべを 1つ こわす
+     */
+    //% blockId=yakata_kabe block="かべを 1つ こわす"
+    export function kabe(): void {
+        send(Block.LimeConcrete)
+    }
+    /**
+     * となりから じゅんばんに あかりを つける
+     */
+    //% blockId=yakata_akari block="あかりを %n こ つける"
+    //% n.min=1 n.max=6 n.defl=1
+    export function akari(n: number): void {
+        for (let i = 0; i < n; i++) {
+            send(Block.YellowConcrete)
+            send(Block.LimeConcrete)
+        }
+    }
+    /**
+     * おびを よこに ずらす
+     */
+    //% blockId=yakata_obi block="%iro の おびを ひだりへ %n かい ずらす"
+    //% n.min=1 n.max=5 n.defl=1
+    export function obi(iro: YakataObi, n: number): void {
+        for (let i = 0; i < n; i++) send([Block.OrangeConcrete, Block.LightBlueConcrete, Block.LimeConcrete][iro as number])
     }
 }

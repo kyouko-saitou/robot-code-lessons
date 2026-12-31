@@ -37,5 +37,5 @@ yakata.otosu(YakataIro.Orange, 2)
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.79
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.81
 ```

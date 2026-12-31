@@ -37,5 +37,5 @@ yakata.kowasu(1, YakataMuki.Ue, 1)
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.79
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.81
 ```
