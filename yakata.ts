@@ -37,6 +37,38 @@ enum YakataTabemono {
     //% block="スープ"
     Soup = 2
 }
+enum YakataZairyou {
+    //% block="ネザーウォート"
+    Wart = 0,
+    //% block="ファントムの まく"
+    Maku = 1,
+    //% block="クモの め"
+    Me = 2
+}
+enum YakataHana {
+    //% block="あかい"
+    Akai = 0,
+    //% block="きいろい"
+    Kiiroi = 1,
+    //% block="あおい"
+    Aoi = 2
+}
+enum YakataDoubutsu {
+    //% block="にわとり"
+    Niwatori = 0,
+    //% block="ひつじ"
+    Hitsuji = 1,
+    //% block="うし"
+    Ushi = 2
+}
+enum YakataOkyaku {
+    //% block="ゾンビ"
+    Zombi = 0,
+    //% block="スケルトン"
+    Sukeruton = 1,
+    //% block="クリーパー"
+    Kuripa = 2
+}
 //% block="やしき" weight=200 color=#6a3fb5 icon="\uf015"
 namespace yakata {
     function send(b: number) {
@@ -145,5 +177,112 @@ namespace yakata {
     //% n.min=1 n.max=4 n.defl=1
     export function joou(d: YakataMuki, n: number): void {
         for (let i = 0; i < n; i++) send(YON2[muki4(d)])
+    }
+    /**
+     * ねんどを うごかす
+     */
+    //% blockId=yakata_nendo block="ねんどを %d へ %n マス"
+    //% n.min=1 n.max=5 n.defl=1
+    export function nendo(d: YakataMuki, n: number): void {
+        agent.move(d as number, n)
+    }
+    /**
+     * ゴーレムが まえへ すすむ
+     */
+    //% blockId=yakata_golem block="ゴーレムが %n ぽ すすむ"
+    //% n.min=1 n.max=6 n.defl=1
+    export function golem(n: number): void {
+        for (let i = 0; i < n; i++) send(Block.OrangeConcrete)
+    }
+    /**
+     * ゆかが もどるまで まつ
+     */
+    //% blockId=yakata_matsu block="ゆかが もどるまで まつ"
+    export function matsu(): void {
+        send(Block.MagentaConcrete)
+    }
+    /**
+     * おなべに いれる
+     */
+    //% blockId=yakata_ireru block="おなべに %z を いれる"
+    export function ireru(z: YakataZairyou): void {
+        send(YON[z as number])
+    }
+    /**
+     * すすんで、ひびを こわす
+     */
+    //% blockId=yakata_kowasu block="みぎへ %a マス %d へ %b マス すすんで こわす"
+    //% inlineInputMode=inline
+    //% a.min=0 a.max=4 a.defl=1
+    //% b.min=1 b.max=5 b.defl=1
+    export function kowasu(a: number, d: YakataMuki, b: number): void {
+        for (let i = 0; i < a; i++) send(Block.YellowConcrete)
+        for (let i = 0; i < b; i++) send(YON[muki4(d)])
+        send(Block.LimeConcrete)
+    }
+    /**
+     * まえへ すすみながら みちを つくる
+     */
+    //% blockId=yakata_michi block="まえへ みちを %n マス つくる"
+    //% n.min=1 n.max=6 n.defl=2
+    export function michi(n: number): void {
+        for (let i = 0; i < n; i++) {
+            send(Block.OrangeConcrete)
+            send(Block.LimeConcrete)
+        }
+    }
+    /**
+     * よこへ うごく
+     */
+    //% blockId=yakata_yoko block="よこの %d へ %n マス"
+    //% n.min=1 n.max=2 n.defl=1
+    export function yoko(d: YakataMuki, n: number): void {
+        for (let i = 0; i < n; i++) send(YON[muki4(d)])
+    }
+    let hanaMigi = true
+    /**
+     * はなを よこ 1れつに うえる
+     */
+    //% blockId=yakata_hana block="%iro はなを 1れつ うえる"
+    export function hana(iro: YakataHana): void {
+        for (let i = 0; i < 6; i++) {
+            if (i > 0) send(hanaMigi ? Block.YellowConcrete : Block.LightBlueConcrete)
+            send([Block.LimeConcrete, Block.PinkConcrete, Block.GrayConcrete][iro as number])
+        }
+        hanaMigi = !hanaMigi
+    }
+    /**
+     * つぎの れつへ
+     */
+    //% blockId=yakata_retsu block="てまえの れつへ"
+    export function retsu(): void {
+        send(Block.MagentaConcrete)
+    }
+    /**
+     * いろの ブロックを おとす
+     */
+    //% blockId=yakata_otosu block="%iro の ブロックを %n こ おとす"
+    //% n.min=1 n.max=5 n.defl=1
+    export function otosu(iro: YakataIro, n: number): void {
+        for (let i = 0; i < n; i++) send([Block.LightBlueConcrete, Block.MagentaConcrete, Block.YellowConcrete, Block.LimeConcrete][iro as number])
+    }
+    /**
+     * はかりに どうぶつを のせる
+     */
+    //% blockId=yakata_noseru block="はかりに %d を %n ひき のせる"
+    //% n.min=1 n.max=5 n.defl=1
+    export function noseru(d: YakataDoubutsu, n: number): void {
+        for (let i = 0; i < n; i++) {
+            mobs.spawn([10, 13, 11][d as number], world(-18, 77, 162))
+            loops.pause(100)
+        }
+    }
+    /**
+     * トロッコを しゅっぱつ させる
+     */
+    //% blockId=yakata_torokko block="%o を %n にん しゅっぱつ"
+    //% n.min=1 n.max=4 n.defl=1
+    export function torokko(o: YakataOkyaku, n: number): void {
+        for (let i = 0; i < n; i++) send(YON[o as number])
     }
 }
