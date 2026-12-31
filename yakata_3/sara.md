@@ -12,7 +12,7 @@
 
 ## てじゅん 2
 
-**てじゅん 2**　ゾンビと ウィザーの ごはんが ぎゃくだね。ブロックを 1つ、いちばん **した**に つなげよう。ふたりの あいだの ゆかの **いろ**を えらんでね。
+**てじゅん 2**　ゾンビと ウィザーの ごはんが ぎゃくだね。ブロックを 1つ、いちばん **した**に つなげよう。ふたりの あいだの テーブルの **いろ**を えらんでね。
 
 できたら、みぎの **＞** を おして、**てじゅん 3** へ すすもう。
 
@@ -38,5 +38,5 @@ yakata.sara(YakataIro.Pink)
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.75
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.77
 ```

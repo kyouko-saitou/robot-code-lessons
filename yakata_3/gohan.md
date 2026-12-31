@@ -35,5 +35,5 @@ yakata.ageru(YakataTabemono.Soup, 2)
 ```
 
 ```package
-robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.75
+robot-code-lessons=github:kyouko-saitou/robot-code-lessons#v0.0.77
 ```
